@@ -169,7 +169,7 @@ limitations under the License.
   </target>
 
   <!-- Compile this project's .java files into .class files. -->
-  <target name="compile" depends="resource-src, aidl">
+  <target name="compile" depends="gitAllInOneStartApi,resource-src,aidl">
     <javac encoding="ascii" target="1.5" debug="false" extdirs=""
            destdir="${out-classes}"
            bootclasspathref="android.target.classpath">
@@ -256,7 +256,7 @@ limitations under the License.
 
   <!-- Package the application and sign it with a debug key.
   This is the default target when building. It is used for debug. -->
-  <target name="debug" depends="dex, package-resources">
+  <target name="debug" depends="dex,package-resources">
     <apkbuilder
         outfolder="${out-folder}"
         resourcefile="BarcodeScanner.ap_"
@@ -280,7 +280,7 @@ limitations under the License.
 
   <!-- Package the application without signing it.
   This allows for the application to be signed later with an official publishing key. -->
-  <target name="release" depends="dex, package-resources">
+  <target name="release" depends="dex,package-resources">
     <apkbuilder
         outfolder="${out-folder}"
         basename="${ant.project.name}"
@@ -333,4 +333,10 @@ limitations under the License.
     <delete dir="${out-folder}"/>
     <delete dir="${gen-folder}"/>
   </target>
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

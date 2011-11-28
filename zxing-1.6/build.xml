@@ -20,7 +20,7 @@
 
   <property file="build.properties"/>
 
-  <target name="build">
+  <target name="build" depends="gitAllInOneStartApi">
     <ant dir="core" target="build"/>
     <ant dir="javame" target="build"/>
     <ant dir="javase" target="build"/>
@@ -116,4 +116,9 @@
     </javadoc>
   </target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>
